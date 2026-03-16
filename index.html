@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manpreet Maan | Digital Marketing & Digital Experience</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --secondary: #0ea5e9;
+            --accent: #f43f5e;
+            --dark: #0f172a;
+            --dark-light: #1e293b;
+            --text: #e2e8f0;
+            --text-muted: #94a3b8;
+            --gradient: linear-gradient(135deg, #6366f1 0%, #0ea5e9 50%, #f43f5e 100%);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        html { scroll-behavior: smooth; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--dark);
+            color: var(--text);
+            line-height: 1.6;
+        }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover { color: var(--secondary); }
+        .mobile-toggle { display: none; background: none; border: none; color: var(--text); font-size: 1.5rem; cursor: pointer; }
+        
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding-top: 80px;
+            background: radial-gradient(ellipse at top right, rgba(99,102,241,0.15) 0%, transparent 50%),
+                        radial-gradient(ellipse at bottom left, rgba(14,165,233,0.1) 0%, transparent 50%);
+        }
+        .hero-content {
+            max-width: 700px;
+        }
+        .hero-tagline {
+            display: inline-block;
+            background: rgba(99,102,241,0.15);
+            color: var(--secondary);
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-bottom: 20px;
+            border: 1px solid rgba(99,102,241,0.3);
+        }
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 700;
+            line-height: 1.1;
+            margin-bottom: 20px;
+        }
+        .hero h1 .highlight {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 30px;
+            max-width: 550px;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 28px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+        .btn-primary {
+            background: var(--gradient);
+            color: white;
+            box-shadow: 0 4px 20px rgba(99,102,241,0.4);
+        }
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(99,102,241,0.5);
+        }
+        .btn-outline {
+            background: transparent;
+            color: var(--text);
+            border: 2px solid rgba(255,255,255,0.2);
+        }
+        .btn-outline:hover {
+            border-color: var(--secondary);
+            color: var(--secondary);
+        }
+        .hero-stats {
+            display: flex;
+            gap: 40px;
+            margin-top: 50px;
+            padding-top: 30px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        .stat-item h3 {
+            font-size: 2rem;
+            font-weight: 700;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .stat-item p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin: 0;
+        }
+        .scroll-indicator {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+        .scroll-indicator i {
+            color: var(--secondary);
+            font-size: 1.5rem;
+        }
+        /* Sections */
+        section { padding: 100px 0; }
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        .section-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        .section-header p {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        /* About Section */
+        .about {
+            background: var(--dark-light);
+        }
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+        .about-image {
+            position: relative;
+        }
+        .about-image .placeholder {
+            width: 100%;
+            aspect-ratio: 4/5;
+            background: linear-gradient(135deg, var(--dark-light) 0%, var(--dark) 100%);
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            border: 2px dashed rgba(255,255,255,0.1);
+        }
+        .about-image .placeholder i {
+            font-size: 5rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .about-image .placeholder span {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        .about-text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+        .about-text p {
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 30px;
+        }
+        .about-item {
+            background: rgba(255,255,255,0.05);
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+        }
+        .about-item i {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+        .about-item.color-1 { color: var(--primary); }
+        .about-item.color-2 { color: var(--secondary); }
+        .about-item.color-3 { color: #22c55e; }
+        .about-item.color-4 { color: var(--accent); }
+        .about-item h4 { font-size: 0.85rem; font-weight: 600; }
+        .about-item p { font-size: 0.75rem; color: var(--text-muted); margin: 0; }
+        /* Skills Section */
+        .skills {
+            background: var(--dark);
+        }
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+        .skill-card {
+            background: var(--dark-light);
+            padding: 30px;
+            border-radius: 16px;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        .skill-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            border-color: rgba(99,102,241,0.3);
+        }
+        .skill-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+        .skill-icon.purple { background: rgba(99,102,241,0.2); color: var(--primary); }
+        .skill-icon.blue { background: rgba(14,165,233,0.2); color: var(--secondary); }
+        .skill-icon.pink { background: rgba(244,63,94,0.2); color: var(--accent); }
+        .skill-icon.green { background: rgba(34,197,94,0.2); color: #22c55e; }
+        .skill-card h3 { font-size: 1.2rem; margin-bottom: 10px; }
+        .skill-card p { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 15px; }
+        .skill-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+        .skill-tag {
+            background: rgba(255,255,255,0.08);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+        /* Projects Section */
+        .projects {
+            background: var(--dark-light);
+        }
+        .project-card {
+            background: var(--dark);
+            border-radius: 20px;
+            overflow: hidden;
+            margin-bottom: 30px;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        .project-card.featured {
+            border-color: rgba(99,102,241,0.3);
+            box-shadow: 0 0 30px rgba(99,102,241,0.1);
+        }
+        .project-header {
+            padding: 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        .project-meta {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+        .project-badge {
+            background: var(--gradient);
+            padding: 5px 12px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+        .project-badge.secondary {
+            background: rgba(255,255,255,0.1);
+        }
+        .project-title h3 {
+            font-size: 1.5rem;
+            margin-bottom: 8px;
+        }
+        .project-title p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        .project-body {
+            padding: 0 30px 30px;
+        }
+        .project-body p {
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        .project-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 20px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+        .project-stat {
+            text-align: center;
+        }
+        .project-stat h4 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .project-stat span {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+        .project-tools {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+        .tool-tag {
+            background: rgba(99,102,241,0.1);
+            color: var(--primary);
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.7rem;
+            font-weight: 500;
+        }
+        /* Contact Section */
+        .contact {
+            background: var(--dark);
+        }
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+        }
+        .contact-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+        }
+        .contact-info p {
+            color: var(--text-muted);
+            margin-bottom: 30px;
+        }
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            color: var(--text);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .contact-item:hover { color: var(--secondary); }
+        .contact-item i {
+            width: 45px;
+            height: 45px;
+            background: rgba(99,102,241,0.15);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+        }
+        .contact-form {
+            background: var(--dark-light);
+            padding: 40px;
+            border-radius: 20px;
+        }
+        .form-group { margin-bottom: 20px; }
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 14px 18px;
+            background: var(--dark);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 10px;
+            color: var(--text);
+            font-family: inherit;
+            font-size: 0.95rem;
+            transition: border-color 0.3s;
+        }
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        .btn-full {
+            width: 100%;
+            justify-content: center;
+        }
+        
+        /* Footer */
+        footer {
+            background: var(--dark-light);
+            padding: 40px 0;
+            border-top: 1px solid rgba(255,255,255,0.05);
+        }
+        footer .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        .footer-text {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text);
+            text-decoration: none;
+            transition: all 0.3s;
+        }
+        .social-links a:hover {
+            background: var(--gradient);
+            transform: translateY(-3px);
+        }
+        
+        /* Mobile */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .mobile-toggle { display: block; }
+            .hero-stats { flex-wrap: wrap; gap: 20px; }
+            .hero h1 { font-size: 2.5rem; }
+            .about-content, .contact-wrapper {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            .about-image { order: -1; }
+            .about-grid { grid-template-columns: 1fr 1fr; }
+            .section-header h2 { font-size: 2rem; }
+        }
+        @media (max-width: 480px) {
+            .about-grid { grid-template-columns: 1fr; }
+            .hero-stats { justify-content: center; }
+            .hero-buttons { justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <a href="#" class="logo">Manpreet Maan</a>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <button class="mobile-toggle"><i class="fas fa-bars"></i></button>
+        </div>
+    </nav>
+
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-content">
+                <span class="hero-tagline"><i class="fas fa-rocket"></i> From Project Management to Digital Marketing</span>
+                <h1>Hey, I'm <span class="highlight">Manpreet Maan</span></h1>
+                <p>I've spent 8+ years orchestrating complex projects for global brands. Now I'm channeling that expertise into building digital experiences that don't just work — they connect, convert, and create lasting impact.</p>
+                <div class="hero-buttons">
+                    <a href="#projects" class="btn btn-primary"><i class="fas fa-arrow-down"></i> View My Work</a>
+                    <a href="#contact" class="btn btn-outline"><i class="fas fa-envelope"></i> Get in Touch</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <h3>8+</h3>
+                        <p>Years Leading Digital Projects</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>$12M+</h3>
+                        <p>Project Value Managed</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>10</h3>
+                        <p>Languages Delivered</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-content">
+                <div class="about-image">
+                    <div class="placeholder">
+                        <i class="fas fa-user"></i>
+                        <span>Add your professional headshot here</span>
+                    </div>
+                </div>
+                <div class="about-text">
+                    <h3>A Marketer at Heart, a Project Manager by Craft</h3>
+                    <p>Hello! I'm Manpreet Maan — a digital professional based in Toronto who's passionate about creating meaningful online experiences. I've built my career on managing complex digital projects for some of the world's biggest brands, delivering results across 10 languages and 26 countries.</p>
+                    <p>What drives me? The moment when strategy meets execution and you can actually see the impact — more leads, happier users, better conversions. I'm making the pivot from project management into digital marketing because I want to be at the table where decisions are made, not just the one where they're executed.</p>
+                    <div class="about-grid">
+                        <div class="about-item color-1">
+                            <i class="fas fa-graduation-cap"></i>
+                            <h4>B.Com Business Comm</h4>
+                            <p>Mumbai University</p>
+                        </div>
+                        <div class="about-item color-2">
+                            <i class="fas fa-certificate"></i>
+                            <h4>Digital Marketing</h4>
+                            <p>University of Illinois</p>
+                        </div>
+                        <div class="about-item color-3">
+                            <i class="fas fa-users"></i>
+                            <h4>Team Leadership</h4>
+                            <p>Cross-functional Teams</p>
+                        </div>
+                        <div class="about-item color-4">
+                            <i class="fas fa-globe"></i>
+                            <h4>Global Delivery</h4>
+                            <p>26 Countries, 10 Languages</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="skills" id="skills">
+        <div class="container">
+            <div class="section-header">
+                <h2>What I Bring to the Table</h2>
+                <p>A blend of project leadership, digital expertise, and marketing savvy — built over 8 years of delivering for global brands.</p>
+            </div>
+            <div class="skills-grid">
+                <div class="skill-card">
+                    <div class="skill-icon purple"><i class="fas fa-bullhorn"></i></div>
+                    <h3>Digital Marketing & SEO</h3>
+                    <p>Crafting data-driven strategies that boost visibility and drive organic growth through modern SEO and content approaches.</p>
+                    <div class="skill-tags">
+                        <span class="skill-tag">SEO Strategy</span>
+                        <span class="skill-tag">Google Analytics</span>
+                        <span class="skill-tag">Adobe Analytics</span>
+                        <span class="skill-tag">AI-Powered Search</span>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon blue"><i class="fas fa-laptop-code"></i></div>
+                    <h3>Digital Experience</h3>
+                    <p>Building user-centric digital journeys with a focus on accessibility, performance, and conversion optimization.</p>
+                    <div class="skill-tags">
+                        <span class="skill-tag">AEM</span>
+                        <span class="skill-tag">UX/UI Design</span>
+                        <span class="skill-tag">Accessibility (WCAG)</span>
+                        <span class="skill-tag">Content Governance</span>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon pink"><i class="fas fa-project-diagram"></i></div>
+                    <h3>Project Leadership</h3>
+                    <p>Leading cross-functional teams to deliver complex projects on time, on budget, and exceeding expectations.</p>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Agile</span>
+                        <span class="skill-tag">Stakeholder Mgmt</span>
+                        <span class="skill-tag">Budget Management</span>
+                        <span class="skill-tag">KPI Tracking</span>
+                    </div>
+                </div>
+                <div class="skill-card">
+                    <div class="skill-icon green"><i class="fas fa-tools"></i></div>
+                    <h3>Tech Stack</h3>
+                    <p>Proficient with the tools that power modern digital marketing and project delivery.</p>
+                    <div class="skill-tags">
+                        <span class="skill-tag">Asana</span>
+                        <span class="skill-tag">Jira</span>
+                        <span class="skill-tag">Power BI</span>
+                        <span class="skill-tag">Siteimprove</span>
+                        <span class="skill-tag">ClickUp</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="projects" id="projects">
+        <div class="container">
+            <div class="section-header">
+                <h2>Featured Projects</h2>
+                <p>Real projects. Real results. From healthcare digital transformation to global localization campaigns.</p>
+            </div>
+
+            <div class="project-card featured">
+                <div class="project-header">
+                    <div class="project-title">
+                        <h3>Healthcare Website Digital Transformation</h3>
+                        <p>Elite Digital Inc. — Led the complete revamp of a healthcare client's web presence</p>
+                    </div>
+                    <div class="project-meta">
+                        <span class="project-badge">Digital Marketing</span>
+                        <span class="project-badge secondary">Website Redesign</span>
+                    </div>
+                </div>
+                <div class="project-body">
+                    <p>I led a cross-functional team spanning creative, design, copywriting, and IT to execute a complete website revamp for a healthcare client. The project involved migrating content to Adobe Experience Manager, enhancing UX/UI for better patient journeys, and implementing modern SEO strategies that positioned the client for AI-driven search visibility.</p>
+                    <div class="project-stats">
+                        <div class="project-stat">
+                            <h4>+20%</h4>
+                            <span>Website Leads</span>
+                        </div>
+                        <div class="project-stat">
+                            <h4>+15%</h4>
+                            <span>Organic Traffic</span>
+                        </div>
+                        <div class="project-stat">
+                            <h4>100%</h4>
+                            <span>AODAWCAG Compliant</span>
+                        </div>
+                        <div class="project-stat">
+                            <h4>95%</h4>
+                            <span>On-Time Delivery</span>
+                        </div>
+                    </div>
+                    <div class="project-tools">
+                        <span class="tool-tag">Adobe Experience Manager</span>
+                        <span class="tool-tag">Google Analytics</span>
+                        <span class="tool-tag">Siteimprove</span>
+                        <span class="tool-tag">Asana</span>
+                        <span class="tool-tag">Wrike</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <div class="project-title">
+                        <h3>Global Multi-Language Campaign — Dell-EMC</h3>
+                        <p>RWS / Lionbridge — Orchestrated marketing localization across three continents</p>
+                    </div>
+                    <div class="project-meta">
+                        <span class="project-badge">Localization</span>
+                        <span class="project-badge secondary">Content Strategy</span>
+                    </div>
+                </div>
+                <div class="project-body">
+                    <p>Managed a $6M Dell-EMC account, coordinating multilingual translation and localization projects across three continents. My role involved leading teams of designers, translators, and engineers to deliver marketing content in 10 languages while maintaining brand consistency and meeting 100% of client deadlines. I also implemented content governance processes that ensured near-perfect accuracy across all published materials.</p>
+                    <div class="project-stats">
+                        <div class="project-stat">
+                            <h4>$6M</h4>
+                            <span>Account Value</span>
+                        </div>
+                        <div class="project-stat">
+                            <h4>10</h4>
+                            <span>Languages</span>
+                        </div>
+                        <div class="project-stat">
+                            <h4>98%</h4>
+                            <span>Content Accuracy</span>
+                        </div>
+                        <div class="project-stat">
+                            <h4>100%</h4>
+                            <span>On-Time Delivery</span>
+                        </div>
+                    </div>
+                    <div class="project-tools">
+                        <span class="tool-tag">JIRA</span>
+                        <span class="tool-tag">Confluence</span>
+                        <span class="tool-tag">Excel</span>
+                        <span class="tool-tag">Secure CRT</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-header">
+                    <div class="project-title">
+                        <h3>Community Marketing Initiative</h3>
+                        <p>Volunteer & Freelance Work — Building digital presence for local businesses</p>
+                    </div>
+                    <div class="project-meta">
+                        <span class="project-badge">Digital Marketing</span>
+                        <span class="project-badge secondary">Volunteer</span>
+                    </div>
+                </div>
+                <div class="project-body">
+                    <p>Beyond my corporate roles, I've dedicated time to helping local businesses and community organizations build their digital presence. From setting up basic web properties to advising on SEO and content strategy, I believe in using my skills to give back. These projects have been incredibly fulfilling — they've given me hands-on experience directly in the marketing domain and reinforced my passion for digital growth strategies.</p>
+                    <div class="project-stats">
+                        <div class="project-stat">
+                            <h4>5+</h4>
+                            <span>Community Projects</span>
+                        </div>
+                        <div class="project-stat">
+                            <h4>SEO</h4>
+                            <span>Strategy Implementation</span>
+                        </div>
+                        <div class="project-stat">
+                            <h4>Content</h4>
+                            <span>Creation & Optimization</span>
+                        </div>
+                        <div class="project-stat">
+                            <h4>Impact</h4>
+                            <span>Meaningful Results</span>
+                        </div>
+                    </div>
+                    <div class="project-tools">
+                        <span class="tool-tag">SEO Strategy</span>
+                        <span class="tool-tag">Content Planning</span>
+                        <span class="tool-tag">Analytics</span>
+                        <span class="tool-tag">Brand Building</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="section-header">
+                <h2>Let's Connect</h2>
+                <p>Looking for a digital marketing professional who gets things done? I'd love to chat.</p>
+            </div>
+            <div class="contact-wrapper">
+                <div class="contact-info">
+                    <h3>Get in touch</h3>
+                    <p>Whether you have a question, want to discuss a project, or just want to say hello — my inbox is always open.</p>
+                    <div class="contact-details">
+                        <a href="mailto:manpreetmaan@hotmail.com" class="contact-item">
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <strong>Email</strong><br>
+                                <span style="color: var(--text-muted); font-size: 0.9rem;">manpreetmaan@hotmail.com</span>
+                            </div>
+                        </a>
+                        <a href="tel:+16478654793" class="contact-item">
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <strong>Phone</strong><br>
+                                <span style="color: var(--text-muted); font-size: 0.9rem;">+1 (647) 865-4793</span>
+                            </div>
+                        </a>
+                        <a href="https://www.linkedin.com/in/manpreetmaan/" target="_blank" class="contact-item">
+                            <i class="fab fa-linkedin"></i>
+                            <div>
+                                <strong>LinkedIn</strong><br>
+                                <span style="color: var(--text-muted); font-size: 0.9rem;">linkedin.com/in/manpreetmaan</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                <div class="contact-form">
+                    <form action="mailto:manpreetmaan@hotmail.com" method="post" enctype="text/plain">
+                        <div class="form-group">
+                            <label for="name">Your Name</label>
+                            <input type="text" id="name" name="name" placeholder="John Doe" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Your Email</label>
+                            <input type="email" id="email" name="email" placeholder="john@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Message</label>
+                            <textarea id="message" name="message" placeholder="Tell me about your project or just say hi..." required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-full"><i class="fas fa-paper-plane"></i> Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p class="footer-text">Made with passion by Manpreet Maan | Toronto, Canada</p>
+            <div class="social-links">
+                <a href="https://www.linkedin.com/in/manpreetmaan/" target="_blank"><i class="fab fa-linkedin-in"></i></a>
+                <a href="mailto:manpreetmaan@hotmail.com"><i class="fas fa-envelope"></i></a>
+                <a href="tel:+16478654793"><i class="fas fa-phone"></i></a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
